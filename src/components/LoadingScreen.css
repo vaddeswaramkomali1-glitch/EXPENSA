@@ -1,0 +1,194 @@
+
+/* =========================================
+   EXPENSA — LOADING SCREEN
+========================================= */
+
+.expensa-loader {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(67, 169, 130, 0.18),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(211, 236, 131, 0.12),
+      transparent 35%
+    ),
+    #0B2922;
+}
+
+.loader-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.loader-inline {
+  width: 100%;
+  min-height: 320px;
+  border-radius: 20px;
+}
+
+.loader-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+}
+
+/* Logo */
+
+.loader-logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 86px;
+  height: 86px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(211, 236, 131, 0.4);
+  border-radius: 27px;
+  background: linear-gradient(
+    145deg,
+    #1C5948,
+    #102F28
+  );
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.16);
+}
+
+.loader-logo-letter {
+  position: relative;
+  z-index: 2;
+  color: #D3EC83;
+  font-size: 48px;
+  font-weight: 800;
+  font-family: var(--font-primary);
+  letter-spacing: -5px;
+}
+
+.loader-logo-glow {
+  position: absolute;
+  inset: -12px;
+  border-radius: 34px;
+  background: rgba(67, 169, 130, 0.25);
+  filter: blur(20px);
+}
+
+/* Brand */
+
+.loader-brand {
+  color: #FFFFFF;
+  font-family: var(--font-primary);
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.loader-tagline {
+  margin-top: 9px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+/* Progress bar */
+
+.loader-track {
+  width: 190px;
+  height: 3px;
+  margin-top: 38px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.loader-progress {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    #238567,
+    #43A982,
+    #D3EC83
+  );
+  box-shadow: 0 0 14px rgba(211, 236, 131, 0.5);
+}
+
+.loader-message {
+  margin-top: 17px;
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 12px;
+}
+
+/* Decorative circles */
+
+.loader-decoration {
+  position: absolute;
+  z-index: 1;
+  width: 250px;
+  height: 250px;
+  border: 1px solid rgba(211, 236, 131, 0.09);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.decoration-one {
+  top: -110px;
+  left: -80px;
+  box-shadow: 0 0 100px rgba(67, 169, 130, 0.12);
+}
+
+.decoration-two {
+  right: -100px;
+  bottom: -130px;
+  width: 330px;
+  height: 330px;
+  box-shadow: 0 0 100px rgba(211, 236, 131, 0.08);
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .loader-brand {
+    font-size: 25px;
+  }
+
+  .loader-logo {
+    width: 76px;
+    height: 76px;
+  }
+
+  .loader-logo-letter {
+    font-size: 42px;
+  }
+
+  .loader-tagline {
+    max-width: 250px;
+    line-height: 1.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-logo,
+  .loader-decoration,
+  .loader-logo-glow,
+  .loader-progress,
+  .loader-message {
+    animation: none !important;
+    transition: none !important;
+  }
+}

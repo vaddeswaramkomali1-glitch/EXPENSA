@@ -1,0 +1,175 @@
+
+/* Modal background overlay */
+
+.expensa-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(8, 29, 23, 0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  overflow-y: auto;
+}
+
+/* Modal window */
+
+.expensa-modal {
+  position: relative;
+
+  width: 100%;
+  max-height: calc(100vh - 40px);
+
+  display: flex;
+  flex-direction: column;
+
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 22px;
+
+  box-shadow:
+    0 25px 80px rgba(5, 28, 21, 0.25),
+    0 5px 18px rgba(5, 28, 21, 0.08);
+
+  overflow: hidden;
+}
+
+/* Modal sizes */
+
+.expensa-modal-small {
+  max-width: 400px;
+}
+
+.expensa-modal-medium {
+  max-width: 560px;
+}
+
+.expensa-modal-large {
+  max-width: 760px;
+}
+
+.expensa-modal-full {
+  max-width: 1000px;
+}
+
+/* Header */
+
+.expensa-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding: 25px 27px 20px;
+
+  border-bottom: 1px solid #edf0eb;
+}
+
+.expensa-modal-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.expensa-modal-heading h2 {
+  margin: 0;
+
+  color: #12392f;
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.expensa-modal-heading p {
+  margin: 7px 0 0;
+
+  color: #78877e;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Close button */
+
+.expensa-modal-close {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  color: #75847b;
+  background: #f3f5f1;
+  border: none;
+  border-radius: 11px;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.expensa-modal-close:hover {
+  color: #12392f;
+  background: #e7eee8;
+  transform: rotate(90deg);
+}
+
+.expensa-modal-close:focus-visible {
+  outline: 2px solid #238567;
+  outline-offset: 3px;
+}
+
+/* Body */
+
+.expensa-modal-body {
+  padding: 25px 27px 28px;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .expensa-modal-overlay {
+    align-items: flex-end;
+    padding: 10px;
+  }
+
+  .expensa-modal {
+    max-height: calc(100vh - 20px);
+    border-radius: 20px;
+  }
+
+  .expensa-modal-header {
+    padding: 20px 19px 16px;
+  }
+
+  .expensa-modal-heading h2 {
+    font-size: 19px;
+  }
+
+  .expensa-modal-body {
+    padding: 20px 19px 24px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .expensa-modal-close {
+    transition: none;
+  }
+}

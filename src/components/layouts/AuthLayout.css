@@ -1,0 +1,403 @@
+
+/* Main authentication layout */
+
+.expensa-auth-layout {
+  position: relative;
+  z-index: 0;
+
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px;
+
+  background: #f4f5ef;
+  overflow: hidden;
+}
+
+/* Main container */
+
+.expensa-auth-container {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 1250px;
+  min-height: 740px;
+
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+
+  background: #ffffff;
+  border: 1px solid rgba(18, 57, 47, 0.08);
+  border-radius: 27px;
+
+  box-shadow:
+    0 25px 80px rgba(18, 57, 47, 0.10),
+    0 5px 18px rgba(18, 57, 47, 0.04);
+
+  overflow: hidden;
+}
+
+/* Left showcase */
+
+.expensa-auth-showcase {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: 43px 48px;
+
+  color: #ffffff;
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(67, 169, 130, 0.25),
+      transparent 32%
+    ),
+    linear-gradient(145deg, #102f28, #174b3b 65%, #1b5946);
+
+  overflow: hidden;
+}
+
+/* Decorative background circles */
+
+.expensa-auth-showcase::before {
+  content: "";
+
+  position: absolute;
+  right: -140px;
+  bottom: 70px;
+
+  width: 390px;
+  height: 390px;
+
+  border: 1px solid rgba(211, 236, 131, 0.13);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 35px rgba(211, 236, 131, 0.025),
+    0 0 0 75px rgba(211, 236, 131, 0.02);
+}
+
+.expensa-auth-showcase::after {
+  content: "";
+
+  position: absolute;
+  right: 80px;
+  top: 150px;
+
+  width: 150px;
+  height: 150px;
+
+  background: rgba(211, 236, 131, 0.07);
+  border-radius: 50%;
+  filter: blur(35px);
+}
+
+/* Brand */
+
+.expensa-auth-brand {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.expensa-auth-brand-logo {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #102f28;
+  background: linear-gradient(135deg, #d3ec83, #a8d96f);
+
+  border-radius: 13px;
+
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.expensa-auth-brand > span,
+.expensa-auth-mobile-brand > span {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 850;
+  letter-spacing: 2px;
+}
+
+/* Showcase content */
+
+.expensa-auth-showcase-content {
+  position: relative;
+  z-index: 1;
+
+  max-width: 470px;
+  margin: 50px 0;
+}
+
+.expensa-auth-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 9px 13px;
+
+  color: #d3ec83;
+  background: rgba(211, 236, 131, 0.10);
+
+  border: 1px solid rgba(211, 236, 131, 0.18);
+  border-radius: 30px;
+
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1px;
+}
+
+.expensa-auth-showcase-content h1 {
+  margin: 25px 0 18px;
+
+  color: #ffffff;
+  font-size: clamp(38px, 4.2vw, 57px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -2px;
+}
+
+.expensa-auth-showcase-content h1 span {
+  color: #d3ec83;
+}
+
+.expensa-auth-showcase-content > p {
+  max-width: 410px;
+  margin: 0;
+
+  color: #c1d5c8;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* Feature list */
+
+.expensa-auth-features {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  margin-top: 38px;
+}
+
+.expensa-auth-feature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.expensa-auth-feature-icon {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #d3ec83;
+  background: rgba(255, 255, 255, 0.09);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 13px;
+}
+
+.expensa-auth-feature div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.expensa-auth-feature strong {
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.expensa-auth-feature small {
+  color: #adc5b5;
+  font-size: 11px;
+}
+
+/* Showcase footer */
+
+.expensa-auth-showcase-footer {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  color: #a6c0ad;
+  font-size: 10px;
+}
+
+/* Right form section */
+
+.expensa-auth-form-section {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 55px 48px;
+
+  background: #ffffff;
+}
+
+.expensa-auth-form-wrapper {
+  width: 100%;
+  max-width: 410px;
+}
+
+/* Form heading */
+
+.expensa-auth-form-heading {
+  margin-bottom: 30px;
+}
+
+.expensa-auth-form-heading h2 {
+  margin: 0;
+
+  color: #12392f;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.9px;
+}
+
+.expensa-auth-form-heading p {
+  margin: 9px 0 0;
+
+  color: #829087;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.expensa-auth-form-content {
+  width: 100%;
+}
+
+/* Mobile brand */
+
+.expensa-auth-mobile-brand {
+  display: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.expensa-auth-mobile-brand .expensa-auth-brand-logo {
+  width: 37px;
+  height: 37px;
+  min-width: 37px;
+  font-size: 20px;
+}
+
+.expensa-auth-mobile-brand > span {
+  color: #12392f;
+  font-size: 16px;
+}
+
+/* Responsive */
+
+@media (max-width: 950px) {
+  .expensa-auth-container {
+    grid-template-columns: 0.9fr 1fr;
+  }
+
+  .expensa-auth-showcase {
+    padding: 35px 30px;
+  }
+
+  .expensa-auth-form-section {
+    padding: 40px 30px;
+  }
+
+  .expensa-auth-showcase-content h1 {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 700px) {
+  .expensa-auth-layout {
+    padding: 12px;
+    align-items: flex-start;
+  }
+
+  .expensa-auth-container {
+    max-width: 480px;
+    min-height: calc(100vh - 24px);
+
+    display: flex;
+    flex-direction: column;
+
+    border-radius: 20px;
+  }
+
+  .expensa-auth-showcase {
+    display: none;
+  }
+
+  .expensa-auth-form-section {
+    flex: 1;
+
+    align-items: flex-start;
+    padding: 35px 25px;
+  }
+
+  .expensa-auth-mobile-brand {
+    display: flex;
+    margin-bottom: 45px;
+  }
+
+  .expensa-auth-form-wrapper {
+    max-width: 100%;
+  }
+
+  .expensa-auth-form-heading h2 {
+    font-size: 27px;
+  }
+}
+
+@media (max-width: 400px) {
+  .expensa-auth-form-section {
+    padding: 27px 19px;
+  }
+
+  .expensa-auth-mobile-brand {
+    margin-bottom: 35px;
+  }
+
+  .expensa-auth-form-heading h2 {
+    font-size: 24px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .expensa-auth-showcase,
+  .expensa-auth-form-section {
+    scroll-behavior: auto;
+  }
+}

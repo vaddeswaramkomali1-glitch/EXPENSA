@@ -1,0 +1,258 @@
+
+/* =========================================
+   EXPENSA — ANIMATED BUTTON SYSTEM
+========================================= */
+
+.animated-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-primary);
+  font-weight: 800;
+  cursor: pointer;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    background 250ms ease,
+    color 250ms ease,
+    border-color 250ms ease,
+    box-shadow 300ms ease,
+    opacity 250ms ease;
+}
+
+.animated-button-content {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.animated-button-label {
+  white-space: nowrap;
+}
+
+.button-icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button-icon {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   BUTTON SIZES
+========================================= */
+
+.animated-button-small {
+  min-height: 36px;
+  padding: 8px 14px;
+  font-size: 12px;
+  border-radius: 9px;
+}
+
+.animated-button-medium {
+  min-height: 46px;
+  padding: 12px 21px;
+  font-size: 14px;
+}
+
+.animated-button-large {
+  min-height: 54px;
+  padding: 15px 27px;
+  font-size: 15px;
+  border-radius: var(--radius-lg);
+}
+
+.animated-button-full {
+  width: 100%;
+}
+
+/* =========================================
+   PRIMARY BUTTON
+========================================= */
+
+.animated-button-primary {
+  color: #FFFFFF;
+  background: linear-gradient(
+    120deg,
+    #12392F,
+    #238567,
+    #176B50
+  );
+  background-size: 200% 200%;
+  box-shadow:
+    0 5px 16px rgba(18, 57, 47, 0.16);
+}
+
+.animated-button-primary:hover:not(:disabled) {
+  background-position: 100% 50%;
+  box-shadow:
+    0 12px 28px rgba(35, 133, 103, 0.28);
+}
+
+/* =========================================
+   SECONDARY BUTTON
+========================================= */
+
+.animated-button-secondary {
+  color: var(--color-primary);
+  background: #EAF0E9;
+  border-color: rgba(18, 57, 47, 0.08);
+}
+
+.animated-button-secondary:hover:not(:disabled) {
+  color: #FFFFFF;
+  background: var(--color-primary-light);
+  box-shadow: var(--shadow-soft);
+}
+
+/* =========================================
+   OUTLINE BUTTON
+========================================= */
+
+.animated-button-outline {
+  color: var(--color-primary);
+  background: transparent;
+  border-color: rgba(18, 57, 47, 0.22);
+}
+
+.animated-button-outline:hover:not(:disabled) {
+  background: rgba(67, 169, 130, 0.08);
+  border-color: var(--color-emerald);
+}
+
+/* =========================================
+   DANGER BUTTON
+========================================= */
+
+.animated-button-danger {
+  color: #FFFFFF;
+  background: linear-gradient(
+    120deg,
+    #D85D59,
+    #E46F69
+  );
+  box-shadow:
+    0 5px 16px rgba(228, 111, 105, 0.15);
+}
+
+.animated-button-danger:hover:not(:disabled) {
+  box-shadow:
+    0 10px 25px rgba(228, 111, 105, 0.3);
+}
+
+/* =========================================
+   GHOST BUTTON
+========================================= */
+
+.animated-button-ghost {
+  color: var(--color-primary);
+  background: transparent;
+}
+
+.animated-button-ghost:hover:not(:disabled) {
+  background: rgba(67, 169, 130, 0.10);
+}
+
+/* =========================================
+   SHINE EFFECT
+========================================= */
+
+.animated-button-shine {
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.24),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 650ms ease;
+  pointer-events: none;
+}
+
+.animated-button:hover:not(:disabled)
+.animated-button-shine {
+  left: 150%;
+}
+
+/* =========================================
+   LOADING SPINNER
+========================================= */
+
+.button-spinner {
+  animation: expensa-button-spin 900ms linear infinite;
+}
+
+@keyframes expensa-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   SUCCESS ICON
+========================================= */
+
+.button-success-icon {
+  animation: expensa-check-pop 350ms ease both;
+}
+
+@keyframes expensa-check-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* =========================================
+   DISABLED STATE
+========================================= */
+
+.animated-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.animated-button:focus-visible {
+  outline: 3px solid var(--color-jade);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-button,
+  .animated-button-shine,
+  .button-spinner,
+  .button-success-icon {
+    animation: none !important;
+    transition: none !important;
+  }
+}

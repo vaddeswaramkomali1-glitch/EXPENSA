@@ -1,0 +1,35 @@
+
+/* =========================================
+   EXPENSA — PAGE TRANSITIONS
+========================================= */
+
+.page-transition {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  transform-origin: center top;
+  backface-visibility: hidden;
+}
+
+/* Avoid unwanted horizontal scrolling */
+
+.page-transition > * {
+  max-width: 100%;
+}
+
+/* Smooth focus when navigating to a new page */
+
+.page-transition:focus {
+  outline: none;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition {
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}

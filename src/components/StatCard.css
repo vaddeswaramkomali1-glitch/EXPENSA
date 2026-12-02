@@ -1,0 +1,156 @@
+
+/* Main statistics card */
+
+.expensa-stat-card {
+  min-width: 0;
+  min-height: 155px;
+  padding: 21px !important;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  background: #ffffff;
+  border: 1px solid #e9eee8;
+  border-radius: 19px;
+
+  box-shadow: 0 4px 18px rgba(18, 57, 47, 0.035);
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.expensa-stat-card:hover {
+  border-color: #d6e8da;
+  box-shadow: 0 12px 30px rgba(18, 57, 47, 0.08);
+}
+
+/* Top section */
+
+.expensa-stat-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.expensa-stat-heading {
+  min-width: 0;
+}
+
+.expensa-stat-title {
+  margin: 0;
+
+  color: #718078;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.expensa-stat-description {
+  display: block;
+  margin-top: 4px;
+
+  color: #a0aaa3;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Icon */
+
+.expensa-stat-icon {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #238567;
+  background: #eaf4ed;
+  border-radius: 13px;
+}
+
+/* Bottom section */
+
+.expensa-stat-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-top: 23px;
+}
+
+.expensa-stat-value {
+  min-width: 0;
+  margin: 0;
+
+  color: #12392f;
+  font-size: clamp(21px, 2vw, 27px);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.7px;
+
+  overflow-wrap: anywhere;
+}
+
+/* Growth indicator */
+
+.expensa-stat-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 5px 8px;
+  border-radius: 8px;
+
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.expensa-stat-positive {
+  color: #238567;
+  background: #eaf5ee;
+}
+
+.expensa-stat-negative {
+  color: #d65353;
+  background: #fff0ef;
+}
+
+.expensa-stat-neutral {
+  color: #7c8981;
+  background: #f0f2ef;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .expensa-stat-card {
+    min-height: 140px;
+    padding: 17px !important;
+  }
+
+  .expensa-stat-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+  }
+
+  .expensa-stat-bottom {
+    margin-top: 17px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .expensa-stat-card {
+    transition: none;
+  }
+}

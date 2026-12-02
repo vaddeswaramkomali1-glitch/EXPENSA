@@ -1,0 +1,659 @@
+
+/* Main navbar */
+
+.expensa-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+
+  width: 100%;
+  min-height: 82px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding: 14px 30px;
+
+  background: rgba(255, 255, 255, 0.91);
+  border-bottom: 1px solid #e9eee8;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Left section */
+
+.expensa-navbar-left {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.expensa-navbar-heading h1 {
+  margin: 0;
+
+  color: #12392f;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.expensa-navbar-heading p {
+  margin: 4px 0 0;
+
+  color: #87948b;
+  font-size: 11px;
+}
+
+/* Mobile menu button */
+
+.expensa-navbar-menu {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  color: #234b3c;
+  background: #f0f5ef;
+
+  border: none;
+  border-radius: 11px;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.expensa-navbar-menu:hover {
+  background: #e2eee3;
+  transform: scale(1.04);
+}
+
+/* Right section */
+
+.expensa-navbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 15px;
+}
+
+/* Search */
+
+.expensa-navbar-search {
+  width: 245px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 0 13px;
+
+  color: #91a096;
+  background: #f5f7f3;
+
+  border: 1px solid #edf0e9;
+  border-radius: 12px;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.expensa-navbar-search:focus-within {
+  background: #ffffff;
+  border-color: #77b69a;
+  box-shadow: 0 0 0 3px rgba(35, 133, 103, 0.08);
+}
+
+.expensa-navbar-search input {
+  width: 100%;
+  min-width: 0;
+
+  padding: 0;
+
+  color: #12392f;
+  background: transparent;
+
+  border: none;
+  outline: none;
+
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.expensa-navbar-search input::placeholder {
+  color: #a1aaa3;
+}
+
+.expensa-search-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 3px;
+
+  color: #87948b;
+  background: transparent;
+  border: none;
+
+  cursor: pointer;
+}
+
+/* Action wrappers */
+
+.expensa-navbar-action-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Notification button */
+
+.expensa-navbar-icon-button {
+  position: relative;
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #567166;
+  background: #f4f6f2;
+
+  border: 1px solid #edf0e9;
+  border-radius: 12px;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.expensa-navbar-icon-button:hover,
+.expensa-navbar-icon-button.active {
+  color: #12392f;
+  background: #eaf3e9;
+  border-color: #dbe9da;
+}
+
+/* Notification badge */
+
+.expensa-notification-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+
+  min-width: 18px;
+  height: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 4px;
+
+  color: #ffffff;
+  background: #d65b53;
+
+  border: 2px solid #ffffff;
+  border-radius: 20px;
+
+  font-size: 9px;
+  font-weight: 800;
+}
+
+/* Profile button */
+
+.expensa-navbar-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 3px 0 3px 5px;
+
+  color: #12392f;
+  background: transparent;
+  border: none;
+
+  cursor: pointer;
+  text-align: left;
+}
+
+.expensa-navbar-avatar {
+  width: 39px;
+  height: 39px;
+  min-width: 39px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #12392f;
+  background: #dcefc6;
+
+  border: 2px solid #ffffff;
+  border-radius: 13px;
+
+  box-shadow: 0 2px 8px rgba(18, 57, 47, 0.08);
+
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.expensa-navbar-avatar.large {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+}
+
+.expensa-navbar-profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.expensa-navbar-profile-info strong {
+  max-width: 125px;
+
+  color: #234b3c;
+  font-size: 11px;
+  font-weight: 750;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.expensa-navbar-profile-info small {
+  color: #8a998f;
+  font-size: 10px;
+}
+
+.expensa-profile-chevron {
+  color: #8b9b90;
+  transition: transform 0.2s ease;
+}
+
+.expensa-profile-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+/* Profile dropdown */
+
+.expensa-profile-dropdown,
+.expensa-notification-dropdown {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  z-index: 1100;
+
+  background: #ffffff;
+  border: 1px solid #e8eee7;
+  border-radius: 16px;
+
+  box-shadow: 0 16px 45px rgba(15, 45, 35, 0.13);
+
+  overflow: hidden;
+}
+
+.expensa-profile-dropdown {
+  width: 245px;
+  padding: 9px;
+}
+
+.expensa-profile-dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  padding: 12px 9px;
+}
+
+.expensa-profile-dropdown-header div {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.expensa-profile-dropdown-header strong {
+  color: #12392f;
+  font-size: 12px;
+}
+
+.expensa-profile-dropdown-header small {
+  color: #89978e;
+  font-size: 10px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.expensa-profile-dropdown-divider {
+  height: 1px;
+  margin: 5px 0;
+  background: #edf0eb;
+}
+
+.expensa-profile-dropdown > button {
+  width: 100%;
+  min-height: 40px;
+
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  padding: 0 10px;
+
+  color: #62756a;
+  background: transparent;
+
+  border: none;
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 12px;
+  text-align: left;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.expensa-profile-dropdown > button:hover {
+  color: #12392f;
+  background: #f1f6f0;
+}
+
+.expensa-profile-dropdown .expensa-profile-logout {
+  color: #d45d54;
+}
+
+.expensa-profile-dropdown .expensa-profile-logout:hover {
+  color: #bf4038;
+  background: #fff0ef;
+}
+
+/* Notification dropdown */
+
+.expensa-notification-dropdown {
+  width: 340px;
+}
+
+.expensa-dropdown-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 17px 17px 13px;
+
+  border-bottom: 1px solid #edf0eb;
+}
+
+.expensa-dropdown-heading h3 {
+  margin: 0;
+
+  color: #12392f;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.expensa-dropdown-heading span {
+  display: block;
+  margin-top: 4px;
+
+  color: #89978e;
+  font-size: 10px;
+}
+
+.expensa-dropdown-heading button {
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #238567;
+  background: #eaf4ed;
+
+  border: none;
+  border-radius: 9px;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.expensa-dropdown-heading button:hover {
+  background: #dcefe1;
+  transform: scale(1.05);
+}
+
+/* Notification list */
+
+.expensa-notification-list {
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.expensa-notification-item {
+  width: 100%;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding: 13px 16px;
+
+  color: #234b3c;
+  background: #ffffff;
+
+  border: none;
+  border-bottom: 1px solid #f0f2ed;
+
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.expensa-notification-item:hover {
+  background: #f7faf5;
+}
+
+.expensa-notification-item.unread {
+  background: #f2f8f1;
+}
+
+.expensa-notification-dot {
+  width: 7px;
+  height: 7px;
+  min-width: 7px;
+
+  margin-top: 6px;
+
+  background: #238567;
+  border-radius: 50%;
+}
+
+.expensa-notification-item:not(.unread)
+  .expensa-notification-dot {
+  background: #dce5dc;
+}
+
+.expensa-notification-text {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.expensa-notification-text strong {
+  color: #234b3c;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.expensa-notification-text small {
+  color: #819087;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.expensa-notification-text time {
+  color: #a0aaa3;
+  font-size: 9px;
+}
+
+/* Empty notifications */
+
+.expensa-notification-empty {
+  min-height: 165px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  color: #a0afa5;
+  text-align: center;
+}
+
+.expensa-notification-empty p {
+  margin: 11px 0 4px;
+
+  color: #456454;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.expensa-notification-empty span {
+  font-size: 10px;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .expensa-navbar {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .expensa-navbar-search {
+    width: 200px;
+  }
+}
+
+@media (max-width: 900px) {
+  .expensa-navbar-menu {
+    display: flex;
+  }
+}
+
+@media (max-width: 650px) {
+  .expensa-navbar {
+    min-height: 72px;
+    padding: 12px 15px;
+    gap: 10px;
+  }
+
+  .expensa-navbar-heading h1 {
+    font-size: 17px;
+  }
+
+  .expensa-navbar-heading p {
+    display: none;
+  }
+
+  .expensa-navbar-right {
+    gap: 9px;
+  }
+
+  .expensa-navbar-search {
+    width: 40px;
+    height: 40px;
+
+    justify-content: center;
+    padding: 0;
+
+    background: transparent;
+    border-color: transparent;
+  }
+
+  .expensa-navbar-search input {
+    display: none;
+  }
+
+  .expensa-navbar-search:focus-within {
+    width: 170px;
+    padding: 0 10px;
+    background: #ffffff;
+    border-color: #77b69a;
+  }
+
+  .expensa-navbar-search:focus-within input {
+    display: block;
+  }
+
+  .expensa-navbar-profile-info,
+  .expensa-profile-chevron {
+    display: none;
+  }
+
+  .expensa-navbar-avatar {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+  }
+
+  .expensa-navbar-icon-button {
+    width: 39px;
+    height: 39px;
+  }
+}
+
+@media (max-width: 400px) {
+  .expensa-navbar {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .expensa-navbar-right {
+    gap: 5px;
+  }
+
+  .expensa-navbar-heading h1 {
+    font-size: 15px;
+  }
+
+  .expensa-notification-dropdown {
+    position: fixed;
+    top: 76px;
+    right: 10px;
+    width: calc(100vw - 20px);
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .expensa-navbar-search,
+  .expensa-navbar-menu,
+  .expensa-navbar-icon-button,
+  .expensa-profile-chevron,
+  .expensa-profile-dropdown > button {
+    transition: none;
+  }
+}

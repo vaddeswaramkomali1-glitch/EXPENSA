@@ -1,0 +1,129 @@
+
+/* Empty state layout */
+
+.expensa-empty-state {
+  width: 100%;
+  min-height: 280px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 38px 20px;
+  text-align: center;
+}
+
+/* Illustration area */
+
+.expensa-empty-illustration {
+  position: relative;
+
+  width: 112px;
+  height: 112px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 23px;
+}
+
+/* Decorative circles */
+
+.expensa-empty-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.expensa-empty-circle-one {
+  width: 105px;
+  height: 105px;
+
+  background: #eaf4eb;
+  opacity: 0.8;
+}
+
+.expensa-empty-circle-two {
+  width: 82px;
+  height: 82px;
+
+  background: #d9eddf;
+  opacity: 0.85;
+}
+
+/* Main icon */
+
+.expensa-empty-icon {
+  position: relative;
+  z-index: 1;
+
+  width: 66px;
+  height: 66px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #238567;
+  background: #ffffff;
+
+  border: 1px solid #e4eee5;
+  border-radius: 21px;
+
+  box-shadow:
+    0 9px 25px rgba(18, 57, 47, 0.10),
+    0 2px 6px rgba(18, 57, 47, 0.05);
+}
+
+/* Content */
+
+.expensa-empty-content {
+  max-width: 390px;
+  margin-bottom: 21px;
+}
+
+.expensa-empty-content h3 {
+  margin: 0 0 9px;
+
+  color: #12392f;
+  font-size: 19px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.expensa-empty-content p {
+  margin: 0;
+
+  color: #829087;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .expensa-empty-state {
+    min-height: 240px;
+    padding: 28px 16px;
+  }
+
+  .expensa-empty-content h3 {
+    font-size: 17px;
+  }
+
+  .expensa-empty-content p {
+    font-size: 12px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .expensa-empty-state,
+  .expensa-empty-illustration {
+    animation: none;
+    transition: none;
+  }
+}

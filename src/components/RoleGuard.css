@@ -1,0 +1,12 @@
+
+/* Role-based content wrapper */
+
+.expensa-role-guard {
+  display: contents;
+}
+
+/* Prevent accidental overflow */
+
+.expensa-role-guard > * {
+  min-width: 0;
+}
